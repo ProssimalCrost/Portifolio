@@ -159,12 +159,12 @@
   justify-self: center;
   width: min(100%, 470px);
 }
+/* halo: conic-gradient com blur(70px) e opacidade .55, já "assado" em imagem (halo.webp).
+   Um filter: blur grande numa camada que se move é caro de repintar; a imagem é só um bitmap.
+   O -61% inclui a margem do blur (box de -14% + 220px/600px de folga de cada lado). */
 .hero__halo {
-  inset: -14%;
-  border-radius: 50%;
-  background: conic-gradient(from 210deg, rgba(111, 8, 239, 0.7), rgba(0, 225, 255, 0.45), rgba(245, 12, 229, 0.6), rgba(111, 8, 239, 0.7));
-  filter: blur(70px);
-  opacity: 0.55;
+  inset: -61%;
+  background: url('/imagens/halo.webp') center / 100% 100% no-repeat;
 }
 .hero__portrait-wrap {
   display: block;
@@ -206,9 +206,7 @@
   padding: 0.55rem 0.95rem 0.55rem 0.7rem;
   border: 1px solid rgba(195, 175, 255, 0.34);
   border-radius: 999px;
-  background: rgba(14, 8, 40, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(14, 8, 40, 0.9);
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   font-weight: 600;
   font-size: 0.92rem;
@@ -229,9 +227,7 @@
   padding: 0.65rem 1.1rem;
   border: 1px solid rgba(120, 255, 190, 0.35);
   border-radius: 14px;
-  background: rgba(8, 20, 28, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(8, 20, 28, 0.92);
   box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
   font-weight: 600;
   font-size: 0.9rem;
@@ -254,10 +250,16 @@
   }
 }
 
+/* animações contínuas param quando o hero sai da tela */
+.hero[data-offscreen='true'] .hero__lines,
+.hero[data-offscreen='true'] .hero__dot {
+  animation-play-state: paused;
+}
+
 /* ---------- entrada (uma vez, ao carregar) ---------- */
 .rise {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
 }
 @keyframes rise {
   from {
