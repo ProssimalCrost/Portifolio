@@ -98,6 +98,29 @@
   font-weight: 500;
 }
 
+/* sem tags (stack vazia), o link ou o fim do card continua alinhado embaixo */
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  color: var(--cyan);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.project__link:hover {
+  color: #fff;
+}
+.project__stack + .project__link {
+  margin-top: 1rem;
+}
+.project__text:last-child {
+  margin-bottom: 0;
+}
+
 .projects__more {
   display: flex;
   justify-content: center;

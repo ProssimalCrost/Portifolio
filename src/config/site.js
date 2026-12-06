@@ -184,6 +184,14 @@ export const infraGroup = {
 /* ---------- Projetos ---------- */
 export const projects = [
   {
+    id: 'agroorder',
+    kind: 'Sistema de gestão',
+    title: 'AgroOrder',
+    text: 'Novo sistema desenvolvido para substituir o antigo, que funcionava em DOS, com Python e PostgreSQL.',
+    stack: ['Python', 'PostgreSQL'],
+    hue: [95, 160],
+  },
+  {
     id: 'atendimento-express',
     kind: 'Sistema web',
     title: 'AtendimentoExpress',
@@ -214,6 +222,24 @@ export const projects = [
     text: 'Site institucional desenvolvido para a empresa contratante, em Next.js com Tailwind CSS.',
     stack: ['Next.js', 'Tailwind CSS'],
     hue: [205, 255],
+    href: 'https://asseit.com.br',
+    hrefLabel: 'asseit.com.br',
+  },
+  {
+    id: 'piscinas',
+    kind: 'Aplicativo',
+    title: 'App de controle de piscinas',
+    text: 'Aplicativo para controle de piscinas.',
+    stack: [],
+    hue: [190, 225],
+  },
+  {
+    id: 'maquinas',
+    kind: 'Aplicativo',
+    title: 'App de aluguel de máquinas',
+    text: 'Aplicativo para controle de aluguel de máquinas para construção civil.',
+    stack: [],
+    hue: [35, 12],
   },
   {
     id: 'myfinances',
