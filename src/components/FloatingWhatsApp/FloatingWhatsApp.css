@@ -1,0 +1,29 @@
+.fab {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #04200f;
+  box-shadow: 0 14px 34px -8px rgba(37, 211, 102, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.fab svg {
+  font-size: 30px;
+}
+.fab.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.fab:hover {
+  transform: translateY(-3px) scale(1.04);
+}

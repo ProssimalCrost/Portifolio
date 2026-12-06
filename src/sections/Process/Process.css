@@ -1,0 +1,84 @@
+.process__track {
+  position: relative;
+}
+.process__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* trilho horizontal que passa pelo centro dos números */
+.process__rail {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  height: 2px;
+  background: rgba(170, 150, 255, 0.2);
+}
+.process__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--magenta));
+  box-shadow: 0 0 14px rgba(0, 225, 255, 0.6);
+  transform-origin: left center;
+  transform: scaleX(var(--p, 0));
+}
+
+.step {
+  position: relative;
+}
+.step__num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(195, 175, 255, 0.5);
+  border-radius: 50%;
+  background: var(--bg-1);
+  box-shadow: 0 0 0 6px var(--bg-0);
+  font: 700 1.1rem/1 var(--font-display);
+}
+.step__title {
+  margin: 0 0 0.55rem;
+  font: 700 1.25rem/1.2 var(--font-display);
+  letter-spacing: -0.012em;
+}
+.step__text {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 900px) {
+  .process__list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .step {
+    padding: 0 0 2rem 4rem;
+  }
+  .step__num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+  }
+  .process__rail {
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .process__fill {
+    transform-origin: center top;
+    transform: scaleY(var(--p, 0));
+  }
+}

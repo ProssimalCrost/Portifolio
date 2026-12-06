@@ -1,18 +1,5 @@
-import Home from './pages/Home/Home';
-import AnimatedBackground from './assets/components/Animation/background';
-import '@fontsource/bebas-neue';
-import { CssBaseline, ThemeProvider } from '@mui/material';
-import theme from './theme';
+import Home from './pages/Home/Home'
 
-const App = () => {
-  return (
-    <>
-       <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Home />
-      </ThemeProvider>
-    </>
-  );
-};
+const App = () => <Home />
 
-export default App;
+export default App
